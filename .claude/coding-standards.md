@@ -24,7 +24,7 @@ This is a two-toolchain repo: **Go backend** + **React/TS frontend**, bundled by
 ## Framework(s)
 - Runtime: **Wails v2** (locked, project-context D1). Frontend↔backend via bound methods (request/response) + Wails events (push) — **not REST** (project-context D5).
 - Backend: Go stdlib + locked libs (D2): `aymanbagabas/go-pty`, `modernc.org/sqlite`, `fsnotify`, `gen2brain/beeep`, system `git` via `os/exec`. Process-enumeration lib set by the Q1 spike (D8).
-- Frontend: **React 18 + TypeScript + Tailwind CSS**. State: **Zustand** (UI state) + **TanStack Query** (backend-derived data), split per D6. Terminal: `xterm.js`. Editor (Phase 2): `Monaco`. Layout (Phase 2): `react-grid-layout`.
+- Frontend: **React 18 + TypeScript + Tailwind CSS**. State: **Zustand** (UI state) + **TanStack Query** (backend-derived data), split per D6. Terminal: `xterm.js`. Editor (Phase 2): `Monaco` — lazy-loaded on workspace-expand, fallback CodeMirror 6 (D22). Layout (Phase 2): `react-grid-layout` (D24). Tree virtualization (Phase 2): `@tanstack/react-virtual` (D23).
 
 ## Formatter / linter
 - **Go:** `gofmt` + `goimports` (format), `golangci-lint run` (lint). Both must pass clean on touched files before handoff. Recommended enabled linters: `govet, staticcheck, errcheck, ineffassign, gocritic`.
@@ -57,6 +57,8 @@ internal/
   git/               git CLI shell-out
   profile/           Claude profile discovery
   update/            GitHub Releases version check (§10.16)
+  fsys/              recursive lazy-watch file tree + read/write (Phase 2, D23)
+  view/              ViewService: View/Group CRUD + layout persistence (Phase 2, D25)
   app/               Wails app struct, service wiring, event emission helpers
 frontend/
   src/
@@ -67,6 +69,9 @@ frontend/
       session-card/
       launch/
       dashboard/
+      workspace/      expanded workspace: explorer + Monaco + terminal split-pane (Phase 2)
+      layout-engine/  react-grid-layout drag/resize/pin (Phase 2, D24)
+      views/          Views sidebar CRUD + Groups UI (Phase 2)
     components/       shared, presentational only — no IPC calls inside `components/`
 build/                 Wails build config, platform bundling assets
 install.sh, install.ps1   distribution scripts (D9)

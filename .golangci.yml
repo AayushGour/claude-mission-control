@@ -1,0 +1,20 @@
+version: "2"
+
+# coding-standards.md "Formatter / linter" — govet, staticcheck, errcheck,
+# ineffassign, gocritic are the required enabled linters. gofmt/goimports
+# formatting is enforced separately (`make fmt`, `gofmt -l`).
+linters:
+  default: none
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - gocritic
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+run:
+  timeout: 5m

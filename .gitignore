@@ -1,0 +1,11 @@
+build/bin
+node_modules
+frontend/dist
+frontend/coverage
+frontend/package.json.md5
+.DS_Store
+*.log
+.env
+.env.local
+__pycache__/
+*.pyc
